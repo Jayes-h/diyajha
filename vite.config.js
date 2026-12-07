@@ -1,12 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Where the built site lives:
-// - GitHub Pages (built in GitHub Actions): https://<user>.github.io/<repo-name>/
-// - Hostinger (diyajha.in) and anywhere else: the domain root "/"
-// GITHUB_REPOSITORY ("owner/repo") is only set inside GitHub Actions.
-const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
-const base = repoName ? `/${repoName}/` : '/';
+// The site is served from the domain root everywhere:
+// GitHub Pages with the custom domain https://diyajha.in (see public/CNAME).
+const base = '/';
 
 export default defineConfig(() => ({
   base,
